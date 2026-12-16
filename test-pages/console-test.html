@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+
+  <title>BugSnap Test Page</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      padding: 40px;
+    }
+
+    button {
+      display: block;
+      width: 250px;
+      padding: 15px;
+      margin-bottom: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #6366f1;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>BugSnap Test Page</h1>
+
+  <p>Generate console events for testing.</p>
+
+  <button onclick="console.log('Application started')">
+    Generate Log
+  </button>
+
+  <button onclick="console.info('User session initialized')">
+    Generate Info
+  </button>
+
+  <button onclick="console.warn('This is a warning')">
+    Generate Warning
+  </button>
+
+  <button onclick="console.error('Dashboard failed to load')">
+    Generate Error
+  </button>
+
+  <button onclick="throw new Error('BugSnap test exception')">
+    Generate JavaScript Exception
+  </button>
+
+  <button onclick="console.debug('Debug message')">
+    Generate Debug
+  </button>
+
+  <button onclick="console.log('token=FAKE_TEST_TOKEN')">
+    Test Sensitive Data Redaction
+  </button>
+</body>
+</html>

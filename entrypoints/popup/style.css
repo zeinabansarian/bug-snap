@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary: var(--bs-primary);
+  --color-primary-hover: var(--bs-primary-hover);
+  --color-background: var(--bs-background);
+  --color-surface: var(--bs-surface);
+  --color-border: var(--bs-border);
+  --color-foreground: var(--bs-foreground);
+  --color-muted: var(--bs-muted);
+  --color-success: var(--bs-success);
+  --color-danger: var(--bs-danger);
+  --color-warning: var(--bs-warning);
+}
+
+:root {
+  font-family: Inter, "Segoe UI", sans-serif;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  -webkit-font-smoothing: antialiased;
+
+  color-scheme: dark;
+
+  --bs-primary: #818cf8;
+  --bs-primary-hover: #6366f1;
+
+  --bs-background: #10121b;
+  --bs-surface: #1b1e2b;
+  --bs-border: #2b3040;
+
+  --bs-foreground: #f8fafc;
+  --bs-muted: #94a3b8;
+
+  --bs-success: #22c55e;
+  --bs-danger: #ef4444;
+  --bs-warning: #f59e0b;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bs-primary: #4f46e5;
+  --bs-primary-hover: #4338ca;
+
+  --bs-background: #f8fafc;
+  --bs-surface: #ffffff;
+  --bs-border: #e2e8f0;
+
+  --bs-foreground: #0f172a;
+  --bs-muted: #64748b;
+
+  --bs-success: #16a34a;
+  --bs-danger: #dc2626;
+  --bs-warning: #d97706;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+
+  width: 380px;
+  min-height: 570px;
+
+  background: var(--bs-background);
+  color: var(--bs-foreground);
+}
+
+button {
+  cursor: pointer;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--bs-primary);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--bs-primary);
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bs-border);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}

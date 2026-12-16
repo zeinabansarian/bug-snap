@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+
+  <title>BugSnap Network Test</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      padding: 40px;
+    }
+
+    button {
+      display: block;
+      width: 280px;
+      padding: 15px;
+      margin-bottom: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #6366f1;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #4f46e5;
+    }
+
+    pre {
+      padding: 20px;
+      background: #1e293b;
+      border-radius: 10px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>BugSnap Network Test</h1>
+
+  <p>Generate API requests for testing.</p>
+
+  <button onclick="getRequest()">
+    GET Request
+  </button>
+
+  <button onclick="postRequest()">
+    POST Request
+  </button>
+
+  <button onclick="notFoundRequest()">
+    GET 404 Request
+  </button>
+
+  <button onclick="putRequest()">
+    PUT Request
+  </button>
+
+  <button onclick="deleteRequest()">
+    DELETE Request
+  </button>
+
+  <button onclick="localRequest()">
+    Local Successful Request
+  </button>
+
+  <button onclick="failedRequest()">
+    Network Failure
+  </button>
+
+  <button onclick="privateUrlTest()">
+    Test URL Redaction
+  </button>
+
+  <pre id="result">Waiting for request...</pre>
+
+  <script>
+    const baseUrl =
+      "https://jsonplaceholder.typicode.com";
+
+    const result =
+      document.getElementById("result");
+
+    async function makeRequest(
+      url,
+      options = {}
+    ) {
+      try {
+        result.textContent = "Loading...";
+
+        const response = await fetch(
+          url,
+          options
+        );
+
+        result.textContent =
+          `Status: ${response.status}`;
+
+        console.log(
+          "Request completed:",
+          response.status
+        );
+
+      } catch (error) {
+        result.textContent = error.message;
+
+        console.error(
+          "Request failed:",
+          error.message
+        );
+      }
+    }
+
+    function getRequest() {
+      makeRequest(
+        `${baseUrl}/posts/1`
+      );
+    }
+
+    function postRequest() {
+      makeRequest(
+        `${baseUrl}/posts`,
+        {
+          method: "POST",
+
+          headers: {
+            "Content-Type": "application/json"
+          },
+
+          body: JSON.stringify({
+            title: "BugSnap",
+            body: "Test request",
+            userId: 1
+          })
+        }
+      );
+    }
+
+    function notFoundRequest() {
+      makeRequest(
+        "/non-existing-test-file.json"
+      );
+    }
+
+    function putRequest() {
+      makeRequest(
+        `${baseUrl}/posts/1`,
+        {
+          method: "PUT",
+
+          headers: {
+            "Content-Type": "application/json"
+          },
+
+          body: JSON.stringify({
+            id: 1,
+            title: "Updated"
+          })
+        }
+      );
+    }
+
+    function deleteRequest() {
+      makeRequest(
+        `${baseUrl}/posts/1`,
+        {
+          method: "DELETE"
+        }
+      );
+    }
+
+    function localRequest() {
+      makeRequest(
+        "/network-test.html"
+      );
+    }
+
+    function failedRequest() {
+      makeRequest(
+        "http://127.0.0.1:1/unavailable"
+      );
+    }
+
+    function privateUrlTest() {
+      makeRequest(
+        "/network-test.html?token=FAKE_TOKEN"
+      );
+    }
+  </script>
+
+</body>
+</html>
