@@ -21,7 +21,8 @@ import {
 } from "lucide-react";
 import type { NetworkRequestState } from "@/entrypoints/types/network";
 import { EMPTY_CONSOLE_STATE, type ConsoleState } from "@/entrypoints/types/console";
-import { getConsoleState, startConsoleRecording, stopConsoleRecording } from "@/entrypoints/services/console.service";
+import { getConsoleState } from "@/entrypoints/services/console.service";
+import { startNetworkRecording, stopNetworkRecording } from "@/entrypoints/services/network.service";
 import { clearNetworkRequests, downloadNetworkRequests } from "@/entrypoints/services/network.service";
 
 
@@ -174,9 +175,9 @@ export default function NetworkPage() {
 
   function handleRecording() {
     return runOperation(
-      state.consoleRecording
-        ? stopConsoleRecording
-        : startConsoleRecording
+      state.networkRecording
+        ? stopNetworkRecording
+        : startNetworkRecording
     );
   }
 
@@ -299,7 +300,7 @@ export default function NetworkPage() {
 
         <div
           className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold ${
-            state.consoleRecording
+            state.networkRecording
               ? "bg-danger/10 text-danger"
               : "bg-surface text-muted"
           }`}
@@ -307,13 +308,13 @@ export default function NetworkPage() {
 
           <span
             className={`size-1.5 rounded-full ${
-              state.consoleRecording
+              state.networkRecording
                 ? "animate-pulse bg-danger"
                 : "bg-muted"
             }`}
           />
 
-          {state.consoleRecording
+          {state.networkRecording
             ? "Recording"
             : "Idle"}
 
@@ -328,7 +329,7 @@ export default function NetworkPage() {
         disabled={busy || loading}
         onClick={handleRecording}
         className={`flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3.5 text-xs font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
-          state.consoleRecording
+          state.networkRecording
             ? "bg-red-600 hover:bg-red-700"
             : "bg-primary hover:bg-primary-hover"
         }`}
@@ -339,7 +340,7 @@ export default function NetworkPage() {
             size={18}
             className="animate-spin"
           />
-        ) : state.consoleRecording ? (
+        ) : state.networkRecording ? (
           <Square size={17} />
         ) : (
           <CircleDot size={18} />
@@ -347,19 +348,18 @@ export default function NetworkPage() {
 
         {busy
           ? "Please wait..."
-          : state.consoleRecording
+          : state.networkRecording
             ? "Stop recording"
             : "Start recording"}
 
       </button>
 
-      {state.consoleRecording && (
+      {state.networkRecording && (
         <div className="rounded-lg border border-primary/20 bg-primary/10 p-3 text-[11px] leading-relaxed text-primary">
 
-          Console and network activity are
-          recorded together in the selected tab.
-          Stop recording before browsing
-          unrelated websites.
+          Network requests are recorded independently
+          in the selected tab. Console recording
+          can be started or stopped separately.
 
         </div>
       )}
@@ -507,7 +507,7 @@ export default function NetworkPage() {
 
             <p className="text-[10px] text-muted">
 
-              {state.consoleRecording
+              {state.networkRecording
                 ? "Waiting for matching API requests..."
                 : "Start recording to monitor requests."}
 
